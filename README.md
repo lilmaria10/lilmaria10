@@ -11,6 +11,10 @@ Security+ certified, moving from patient care into cybersecurity. I am still wor
 - **Google Cybersecurity Professional Certificate** — completed February 2025
 - **Merit America cybersecurity training** — 5 months, completed
 
+## Projects
+
+- **Desktop Refurbish & Workstation Setup** — hands-on: wiped a decommissioned company desktop, installed Windows 10, upgraded to Windows 11, kept Microsoft Defender on, and set up workstation shortcuts for coworkers.
+
 ## Skills
 
 Tools from coursework and labs.
