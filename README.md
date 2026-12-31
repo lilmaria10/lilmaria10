@@ -3,6 +3,7 @@
 Security+ certified, moving from patient care into cybersecurity. I am still working in healthcare. After years of hands-on patient care, I earned **CompTIA Security+** and built lab write-ups in audits, incident response, and vulnerability assessment. I am pursuing entry-level security and IT roles.
 
 **Portfolio:** [lilmaria10.github.io/lilmaria10](https://lilmaria10.github.io/lilmaria10/)
+**Résumé:** [Maria_Menendez_Pino_Resume.pdf](assets/Maria_Menendez_Pino_Resume.pdf)
 
 ## Certifications
 
