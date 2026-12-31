@@ -289,7 +289,7 @@ h1, h2, h3, p, ul, figure, blockquote {
 
 .section-head h2,
 .contact h2,
-.about-grid h2 {
+.story h2 {
   font-size: clamp(2rem, 4vw, 3rem);
   margin-bottom: 0.6rem;
   color: var(--plum-dark);
@@ -297,7 +297,8 @@ h1, h2, h3, p, ul, figure, blockquote {
 
 .section-head p:last-child,
 .contact p,
-.about-copy p,
+.story-copy p,
+.story-timeline p,
 .cert-card p,
 .project-card p {
   color: var(--ink-soft);
@@ -555,27 +556,81 @@ h1, h2, h3, p, ul, figure, blockquote {
   text-underline-offset: 0.18em;
 }
 
-.about-grid {
+.story-timeline {
   display: grid;
-  grid-template-columns: 0.7fr 1.3fr;
-  gap: 2rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+  counter-reset: story;
 }
 
-.about-copy {
+.story-timeline li {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.15rem 1.2rem;
+  box-shadow: var(--shadow);
+  counter-increment: story;
+}
+
+.story-timeline li::before {
+  content: counter(story);
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-bottom: 0.7rem;
+  border-radius: 999px;
+  background: var(--plum);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.story-step {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.2rem;
+  color: var(--plum-dark);
+  margin-bottom: 0.4rem;
+}
+
+.story-copy {
   display: grid;
   gap: 1rem;
+  max-width: 46rem;
 }
 
 .about-lead {
-  font-size: 1.45rem;
+  font-size: 1.28rem;
   color: var(--ink);
 }
 
-blockquote {
-  border-left: 3px solid var(--plum);
-  padding: 0.2rem 0 0.2rem 1rem;
-  font-size: 1.25rem;
+.story-copy strong {
   color: var(--plum-dark);
+  font-weight: 650;
+}
+
+.story-quote {
+  margin: 0.4rem 0;
+  padding: 1.3rem 1.4rem 1.35rem;
+  background:
+    radial-gradient(circle at 92% 12%, rgba(201, 180, 220, 0.55), transparent 36%),
+    linear-gradient(160deg, #f8f2fc, #eadcf4);
+  border: 1px solid #d2bde4;
+  border-left: 5px solid var(--plum);
+  border-radius: 18px;
+}
+
+.story-quote p {
+  margin: 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  line-height: 1.3;
+  color: var(--plum-dark);
+  font-weight: 650;
 }
 
 .lang-note {
@@ -647,7 +702,7 @@ blockquote {
 
 @media (max-width: 900px) {
   .hero-grid,
-  .about-grid,
+  .story-timeline,
   .project-grid,
   .skill-grid,
   .cert-grid,
@@ -695,6 +750,10 @@ blockquote {
 
   .contact-inner {
     align-items: start;
+  }
+
+  .story-quote {
+    padding: 1.1rem 1rem 1.15rem;
   }
 }
 
