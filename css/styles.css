@@ -87,12 +87,43 @@ h1, h2, h3, p, ul, figure, blockquote {
 }
 
 .site-header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 10;
   background: rgba(244, 238, 249, 0.92);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid transparent;
+}
+
+.scroll-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: rgba(244, 238, 249, 0.78);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(216, 200, 230, 0.9);
+  transform: translateY(-110%);
+  transition: transform 0.35s ease;
+  pointer-events: none;
+}
+
+.scroll-header.is-visible {
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.scroll-header .site-nav a.is-active {
+  color: var(--plum-dark);
+  font-weight: 700;
+}
+
+#certifications,
+#projects,
+#about,
+#skills,
+#contact {
+  scroll-margin-top: 5.5rem;
 }
 
 .site-header.is-scrolled {
@@ -686,13 +717,20 @@ h1, h2, h3, p, ul, figure, blockquote {
 
 .reveal {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+  transition-delay: calc(var(--reveal-delay, 0) * 70ms);
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: none;
+  transform: translateY(0);
+}
+
+.reveal.is-past {
+  opacity: 0;
+  transform: translateY(-14px);
+  transition-delay: 0ms;
 }
 
 :focus-visible {
@@ -733,7 +771,7 @@ h1, h2, h3, p, ul, figure, blockquote {
     top: var(--header);
     left: 0;
     right: 0;
-    background: var(--paper);
+    background: rgba(244, 238, 249, 0.96);
     border-bottom: 1px solid var(--line);
     padding: 0.8rem 1rem 1rem;
     flex-direction: column;
@@ -808,6 +846,10 @@ h1, h2, h3, p, ul, figure, blockquote {
     scroll-behavior: auto;
   }
 
+  .scroll-header {
+    transition: none;
+  }
+
   *,
   *::before,
   *::after {
@@ -815,9 +857,12 @@ h1, h2, h3, p, ul, figure, blockquote {
     transition: none !important;
   }
 
-  .reveal {
+  .reveal,
+  .reveal.is-visible,
+  .reveal.is-past {
     opacity: 1;
     transform: none;
+    transition: none;
   }
 
   .sparkle {
