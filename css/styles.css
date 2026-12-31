@@ -774,6 +774,11 @@ h1, h2, h3, p, ul, figure, blockquote {
   animation: sparkle-fade 0.7s ease-out forwards;
 }
 
+.sparkle-burst {
+  animation-duration: 0.52s;
+  box-shadow: 0 0 12px 2px var(--sparkle-color, #c9b4dc);
+}
+
 .sparkle::before,
 .sparkle::after {
   content: "";
