@@ -1,6 +1,6 @@
 # Maria Menendez-Pino
 
-Cybersecurity analyst and career changer from healthcare. After years of hands-on patient care, I earned **CompTIA Security+** and built lab write-ups in audits, incident response, and vulnerability assessment.
+Security+ certified, moving from patient care into cybersecurity. I am still working in healthcare. After years of hands-on patient care, I earned **CompTIA Security+** and built lab write-ups in audits, incident response, and vulnerability assessment. I am pursuing entry-level security and IT roles.
 
 **Portfolio:** [lilmaria10.github.io/lilmaria10](https://lilmaria10.github.io/lilmaria10/)
 
@@ -11,6 +11,8 @@ Cybersecurity analyst and career changer from healthcare. After years of hands-o
 - **Merit America cybersecurity training** — 5 months, completed
 
 ## Skills
+
+Tools from coursework and labs.
 
 ![Python](https://img.shields.io/badge/Python-5c2d78?style=flat-square)
 ![SQL](https://img.shields.io/badge/SQL-5c2d78?style=flat-square)
