@@ -9,7 +9,7 @@
     return;
   }
 
-  var colors = ["#f0d2bc", "#e7b089", "#c4622d", "#f4efe6", "#8fafa4"];
+  var colors = ["#b794d0", "#8d6aa8", "#c5bdd0", "#c4a46a", "#a8894a", "#9a86b0"];
   var maxSparkles = 16;
   var throttleMs = 36;
   var lastSpawn = 0;

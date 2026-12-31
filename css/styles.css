@@ -1,18 +1,18 @@
 :root {
-  --ink: #161310;
-  --ink-soft: #3d3832;
-  --muted: #5f584f;
-  --paper: #f4efe6;
-  --paper-2: #ebe3d4;
-  --cream: #fbf7f0;
-  --card: #fffdf9;
-  --line: #d8cfc0;
-  --forest: #1b3330;
-  --forest-2: #24443f;
-  --copper: #b4532a;
-  --copper-dark: #8c3d1c;
-  --copper-soft: #f3e0d4;
-  --shadow: 0 18px 40px rgba(22, 19, 16, 0.08);
+  --ink: #2a1833;
+  --ink-soft: #4a3856;
+  --muted: #5e4c6b;
+  --paper: #f4eef9;
+  --paper-2: #ebe1f4;
+  --cream: #fbf8fd;
+  --card: #fffcfe;
+  --line: #d8c8e6;
+  --plum: #5c2d78;
+  --plum-dark: #45205c;
+  --plum-soft: #eadcf4;
+  --lilac: #c9b4dc;
+  --gold: #6f5424;
+  --shadow: 0 18px 40px rgba(69, 32, 92, 0.10);
   --radius: 18px;
   --wrap: 1120px;
   --header: 72px;
@@ -76,7 +76,7 @@ h1, h2, h3, p, ul, figure, blockquote {
   position: absolute;
   left: 1rem;
   top: -4rem;
-  background: var(--copper);
+  background: var(--plum);
   color: #fff;
   padding: 0.6rem 0.9rem;
   z-index: 20;
@@ -90,7 +90,7 @@ h1, h2, h3, p, ul, figure, blockquote {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(244, 239, 230, 0.92);
+  background: rgba(244, 238, 249, 0.92);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid transparent;
 }
@@ -120,8 +120,8 @@ h1, h2, h3, p, ul, figure, blockquote {
   height: 2.2rem;
   display: grid;
   place-items: center;
-  background: var(--forest);
-  color: var(--cream);
+  background: var(--plum);
+  color: #fff;
   border-radius: 0.55rem;
   font-size: 0.78rem;
   letter-spacing: 0.04em;
@@ -141,7 +141,7 @@ h1, h2, h3, p, ul, figure, blockquote {
 
 .site-nav a:hover,
 .site-nav a:focus-visible {
-  color: var(--copper-dark);
+  color: var(--plum-dark);
 }
 
 .nav-toggle {
@@ -163,9 +163,9 @@ h1, h2, h3, p, ul, figure, blockquote {
 
 .hero {
   background:
-    radial-gradient(circle at 85% 15%, rgba(180, 83, 42, 0.22), transparent 28%),
-    linear-gradient(160deg, var(--forest) 0%, #142623 100%);
-  color: var(--cream);
+    radial-gradient(circle at 85% 15%, rgba(201, 180, 220, 0.55), transparent 32%),
+    linear-gradient(160deg, #f7f1fc 0%, #e7d8f3 100%);
+  color: var(--ink);
   padding: 4.5rem 0 4rem;
 }
 
@@ -181,28 +181,29 @@ h1, h2, h3, p, ul, figure, blockquote {
   letter-spacing: 0.16em;
   font-size: 0.76rem;
   font-weight: 600;
-  color: var(--copper);
+  color: var(--plum);
   margin-bottom: 0.7rem;
 }
 
 .hero .eyebrow {
-  color: #e7b089;
+  color: var(--plum-dark);
 }
 
 .hero h1 {
   font-size: clamp(2.4rem, 5vw, 4.4rem);
   margin-bottom: 0.8rem;
+  color: var(--plum-dark);
 }
 
 .hero-headline {
   font-size: clamp(1.4rem, 2.4vw, 2rem);
-  color: #f0d2bc;
+  color: var(--plum);
   margin-bottom: 1rem;
 }
 
 .hero-lede {
   max-width: 38rem;
-  color: #e6ddd2;
+  color: var(--ink-soft);
   font-size: 1.08rem;
 }
 
@@ -233,13 +234,13 @@ h1, h2, h3, p, ul, figure, blockquote {
 }
 
 .btn-primary {
-  background: var(--copper);
+  background: var(--plum);
   color: #fff;
 }
 
 .btn-primary:hover,
 .btn-primary:focus-visible {
-  background: var(--copper-dark);
+  background: var(--plum-dark);
 }
 
 .btn-ghost {
@@ -247,8 +248,10 @@ h1, h2, h3, p, ul, figure, blockquote {
   background: transparent;
 }
 
-.hero .btn-ghost {
-  color: var(--cream);
+.hero .btn-ghost,
+.cert-hero-security .btn-ghost,
+.contact .btn-ghost {
+  color: var(--plum-dark);
 }
 
 .hero-portrait {
@@ -262,12 +265,12 @@ h1, h2, h3, p, ul, figure, blockquote {
   object-fit: cover;
   object-position: center 18%;
   border-radius: 28px 28px 80px 28px;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 24px 50px rgba(69, 32, 92, 0.18);
 }
 
 .hero-portrait figcaption {
   margin-top: 0.8rem;
-  color: #d9cfc3;
+  color: var(--ink-soft);
   font-size: 0.92rem;
 }
 
@@ -289,6 +292,7 @@ h1, h2, h3, p, ul, figure, blockquote {
 .about-grid h2 {
   font-size: clamp(2rem, 4vw, 3rem);
   margin-bottom: 0.6rem;
+  color: var(--plum-dark);
 }
 
 .section-head p:last-child,
@@ -315,9 +319,10 @@ h1, h2, h3, p, ul, figure, blockquote {
 
 .cert-hero-security {
   background:
-    radial-gradient(circle at 90% 10%, rgba(180, 83, 42, 0.28), transparent 32%),
-    linear-gradient(160deg, #1b3330, #122421);
-  color: var(--cream);
+    radial-gradient(circle at 90% 10%, rgba(201, 180, 220, 0.7), transparent 34%),
+    linear-gradient(160deg, #f8f2fc, #e6d6f2);
+  color: var(--ink);
+  border: 1px solid #d2bde4;
 }
 
 .cert-hero-google {
@@ -328,16 +333,16 @@ h1, h2, h3, p, ul, figure, blockquote {
 .cert-hero h3 {
   font-size: clamp(1.7rem, 3vw, 2.3rem);
   margin-bottom: 0.35rem;
+  color: var(--plum-dark);
 }
 
 .cert-hero-security h3,
-.cert-hero-security p,
 .cert-hero-security .cert-kicker {
-  color: var(--cream);
+  color: var(--plum-dark);
 }
 
 .cert-hero-security p {
-  color: #e6ddd2;
+  color: var(--ink-soft);
 }
 
 .cert-hero-open {
@@ -365,7 +370,7 @@ h1, h2, h3, p, ul, figure, blockquote {
 }
 
 .cert-hero-security .cert-score {
-  color: #f0d2bc;
+  color: var(--plum);
 }
 
 .cert-score span {
@@ -381,12 +386,8 @@ h1, h2, h3, p, ul, figure, blockquote {
   margin-top: 1.2rem;
 }
 
-.cert-hero-security .btn-ghost {
-  color: var(--cream);
-}
-
 .cert-hero-security .text-link {
-  color: #f0d2bc;
+  color: var(--plum-dark);
 }
 
 .cert-card-support {
@@ -409,7 +410,7 @@ h1, h2, h3, p, ul, figure, blockquote {
 .modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(18, 16, 14, 0.72);
+  background: rgba(42, 24, 51, 0.72);
 }
 
 .modal-dialog {
@@ -417,8 +418,8 @@ h1, h2, h3, p, ul, figure, blockquote {
   width: min(100%, 760px);
   max-height: min(92vh, 980px);
   overflow: auto;
-  background: #0d0d0d;
-  color: #f4efe6;
+  background: #2a1833;
+  color: #f7f1fc;
   border-radius: 18px;
   padding: 1rem 1rem 1.2rem;
 }
@@ -436,16 +437,16 @@ h1, h2, h3, p, ul, figure, blockquote {
 }
 
 .modal-close {
-  border: 1px solid #d8cfc0;
+  border: 1px solid #d8c8e6;
   background: transparent;
-  color: #f4efe6;
+  color: #f7f1fc;
   border-radius: 999px;
   padding: 0.4rem 0.8rem;
   cursor: pointer;
 }
 
 .modal-note {
-  color: #d9cfc3;
+  color: #e4d6ef;
   font-size: 0.92rem;
   margin-bottom: 0.8rem;
 }
@@ -464,6 +465,7 @@ h1, h2, h3, p, ul, figure, blockquote {
 .report-page h1 {
   font-size: clamp(2rem, 4vw, 3rem);
   margin-bottom: 0.6rem;
+  color: var(--plum-dark);
 }
 
 .report-page p {
@@ -476,7 +478,7 @@ h1, h2, h3, p, ul, figure, blockquote {
   letter-spacing: 0.12em;
   font-size: 0.74rem;
   font-weight: 600;
-  color: var(--copper);
+  color: var(--plum);
   margin-bottom: 0.4rem;
 }
 
@@ -525,6 +527,7 @@ h1, h2, h3, p, ul, figure, blockquote {
 .skill-grid h3 {
   font-size: 1.35rem;
   margin-bottom: 0.55rem;
+  color: var(--plum-dark);
 }
 
 .chips {
@@ -537,8 +540,8 @@ h1, h2, h3, p, ul, figure, blockquote {
 }
 
 .chips li {
-  background: var(--copper-soft);
-  color: var(--copper-dark);
+  background: var(--plum-soft);
+  color: var(--plum-dark);
   border-radius: 999px;
   padding: 0.2rem 0.65rem;
   font-size: 0.82rem;
@@ -547,7 +550,7 @@ h1, h2, h3, p, ul, figure, blockquote {
 
 .text-link {
   margin-top: auto;
-  color: var(--copper-dark);
+  color: var(--plum-dark);
   font-weight: 600;
   text-underline-offset: 0.18em;
 }
@@ -569,10 +572,10 @@ h1, h2, h3, p, ul, figure, blockquote {
 }
 
 blockquote {
-  border-left: 3px solid var(--copper);
+  border-left: 3px solid var(--plum);
   padding: 0.2rem 0 0.2rem 1rem;
   font-size: 1.25rem;
-  color: var(--forest);
+  color: var(--plum-dark);
 }
 
 .lang-note {
@@ -582,20 +585,18 @@ blockquote {
 }
 
 .contact {
-  background: var(--forest);
-  color: var(--cream);
+  background:
+    radial-gradient(circle at 12% 20%, rgba(201, 180, 220, 0.45), transparent 30%),
+    linear-gradient(160deg, #efe4f7, #e4d4f1);
+  color: var(--ink);
 }
 
 .contact .eyebrow {
-  color: #e7b089;
+  color: var(--plum-dark);
 }
 
 .contact p {
-  color: #e6ddd2;
-}
-
-.contact .btn-ghost {
-  color: var(--cream);
+  color: var(--ink-soft);
 }
 
 .contact-inner {
@@ -606,8 +607,8 @@ blockquote {
 }
 
 .site-footer {
-  background: #122421;
-  color: #d9cfc3;
+  background: #e6d8f2;
+  color: var(--ink-soft);
   padding: 1.3rem 0;
   font-size: 0.92rem;
 }
@@ -625,7 +626,7 @@ blockquote {
 }
 
 .footer-links a {
-  color: #f0d2bc;
+  color: var(--plum-dark);
 }
 
 .reveal {
@@ -640,7 +641,7 @@ blockquote {
 }
 
 :focus-visible {
-  outline: 3px solid #e7b089;
+  outline: 3px solid var(--plum);
   outline-offset: 3px;
 }
 
@@ -702,8 +703,8 @@ blockquote {
   z-index: 50;
   pointer-events: none;
   border-radius: 50%;
-  background: var(--sparkle-color, #e7b089);
-  box-shadow: 0 0 10px 1px var(--sparkle-color, #e7b089);
+  background: var(--sparkle-color, #c9b4dc);
+  box-shadow: 0 0 10px 1px var(--sparkle-color, #c9b4dc);
   transform: translate(-50%, -50%) scale(0.4);
   animation: sparkle-fade 0.7s ease-out forwards;
 }

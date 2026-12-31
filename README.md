@@ -12,17 +12,17 @@ Cybersecurity analyst and career changer from healthcare. After years of hands-o
 
 ## Skills
 
-![Python](https://img.shields.io/badge/Python-1b3330?style=flat-square)
-![SQL](https://img.shields.io/badge/SQL-1b3330?style=flat-square)
-![Splunk](https://img.shields.io/badge/Splunk-1b3330?style=flat-square)
-![Wireshark](https://img.shields.io/badge/Wireshark-1b3330?style=flat-square)
-![Tcpdump](https://img.shields.io/badge/Tcpdump-1b3330?style=flat-square)
-![Nessus](https://img.shields.io/badge/Nessus-1b3330?style=flat-square)
-![Linux](https://img.shields.io/badge/Linux-1b3330?style=flat-square)
-![Windows](https://img.shields.io/badge/Windows-1b3330?style=flat-square)
-![Risk assessment](https://img.shields.io/badge/Risk%20assessment-b4532a?style=flat-square)
-![Incident response](https://img.shields.io/badge/Incident%20response-b4532a?style=flat-square)
-![Vulnerability management](https://img.shields.io/badge/Vulnerability%20management-b4532a?style=flat-square)
+![Python](https://img.shields.io/badge/Python-5c2d78?style=flat-square)
+![SQL](https://img.shields.io/badge/SQL-5c2d78?style=flat-square)
+![Splunk](https://img.shields.io/badge/Splunk-5c2d78?style=flat-square)
+![Wireshark](https://img.shields.io/badge/Wireshark-5c2d78?style=flat-square)
+![Tcpdump](https://img.shields.io/badge/Tcpdump-5c2d78?style=flat-square)
+![Nessus](https://img.shields.io/badge/Nessus-5c2d78?style=flat-square)
+![Linux](https://img.shields.io/badge/Linux-5c2d78?style=flat-square)
+![Windows](https://img.shields.io/badge/Windows-5c2d78?style=flat-square)
+![Risk assessment](https://img.shields.io/badge/Risk%20assessment-45205c?style=flat-square)
+![Incident response](https://img.shields.io/badge/Incident%20response-45205c?style=flat-square)
+![Vulnerability management](https://img.shields.io/badge/Vulnerability%20management-45205c?style=flat-square)
 
 Languages: English (native) · Spanish (conversational, spoken)
 
