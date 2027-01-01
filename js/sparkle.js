@@ -4,9 +4,9 @@
   if (reduceMotion.matches) return;
 
   var colors = ["#b794d0", "#8d6aa8", "#c5bdd0", "#e4d7ee", "#c4a46a", "#d4b56a", "#a8894a", "#9a86b0"];
-  var rainColors = ["#b794d0", "#8d6aa8", "#c5bdd0", "#c4a46a", "#d4b56a", "#a8894a", "#9a86b0"];
+  var rainColors = ["#5c2d78", "#45205c", "#7a3d9a", "#c4922a", "#a87418", "#f7f4fb", "#e4e0ea"];
   var hoverSelector = "a, button, .cert-hero, .cert-card, .project-card";
-  var maxSparkles = 150;
+  var maxSparkles = 220;
   var trailThrottleMs = 28;
   var lastTrail = 0;
   var particles = [];
@@ -25,7 +25,7 @@
   document.body.appendChild(canvas);
 
   function rainTarget() {
-    return window.innerWidth < 700 ? 18 : 32;
+    return window.innerWidth < 700 ? 45 : 60;
   }
 
   function resize() {
@@ -40,17 +40,18 @@
 
   function makeRainDrop(spread) {
     var height = window.innerHeight;
+    var minSize = window.innerWidth < 700 ? 16 : 18;
     return {
       x: Math.random() * window.innerWidth,
-      y: spread ? Math.random() * height : -12 - Math.random() * 40,
-      vx: (Math.random() - 0.5) * 18,
-      vy: 28 + Math.random() * 26,
-      size: 8 + Math.random() * 16,
+      y: spread ? Math.random() * height : -20 - Math.random() * 48,
+      vx: (Math.random() - 0.5) * 22,
+      vy: 60 + Math.random() * 60,
+      size: minSize + Math.random() * (40 - minSize),
       color: rainColors[Math.floor(Math.random() * rainColors.length)],
       rot: Math.random() * Math.PI,
-      spin: (Math.random() - 0.5) * 1.6,
+      spin: (Math.random() - 0.5) * 1.8,
       phase: Math.random() * Math.PI * 2,
-      baseAlpha: 0.68 + Math.random() * 0.16
+      baseAlpha: 0.9 + Math.random() * 0.1
     };
   }
 
@@ -113,7 +114,7 @@
     for (var i = 0; i < count; i += 1) spawn(x, y, true);
   }
 
-  function drawStar(p, alpha) {
+  function drawStar(p, alpha, rainDrop) {
     var radius = p.size * 0.5;
     var i;
     var ang;
@@ -123,9 +124,12 @@
     ctx.translate(p.x, p.y);
     ctx.rotate(p.rot);
     ctx.globalAlpha = alpha;
-    ctx.shadowColor = p.color;
-    ctx.shadowBlur = p.size * 0.85;
+    ctx.shadowColor = rainDrop ? "#45205c" : p.color;
+    ctx.shadowBlur = rainDrop ? p.size * 1.15 : p.size * 0.85;
     ctx.fillStyle = p.color;
+    ctx.strokeStyle = rainDrop ? "#3b184f" : p.color;
+    ctx.lineWidth = rainDrop ? Math.max(1.4, p.size * 0.08) : 0;
+    ctx.lineJoin = "round";
 
     ctx.beginPath();
     for (i = 0; i < 8; i += 1) {
@@ -136,28 +140,27 @@
     }
     ctx.closePath();
     ctx.fill();
+    if (rainDrop) ctx.stroke();
 
-    ctx.shadowBlur = p.size * 0.35;
+    ctx.shadowBlur = rainDrop ? p.size * 0.45 : p.size * 0.35;
     ctx.fillStyle = "#fffaf2";
-    ctx.globalAlpha = alpha * 0.9;
+    ctx.globalAlpha = alpha * 0.95;
     ctx.beginPath();
-    ctx.arc(0, 0, Math.max(1.4, radius * 0.16), 0, Math.PI * 2);
+    ctx.arc(0, 0, Math.max(1.6, radius * 0.18), 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   }
 
   function rainAlpha(drop, now) {
     var height = window.innerHeight;
-    var fadeTop = Math.min(36, height * 0.06);
-    var fadeBottom = height * 0.78;
+    var fadeBottom = height * 0.9;
     var alpha = drop.baseAlpha;
-    var twinkle = 0.72 + 0.28 * Math.sin(now / 320 + drop.phase);
+    var twinkle = 0.94 + 0.06 * Math.sin(now / 320 + drop.phase);
 
-    if (drop.y < fadeTop) alpha *= Math.max(0, drop.y / fadeTop);
     if (drop.y > fadeBottom) {
-      alpha *= Math.max(0, 1 - (drop.y - fadeBottom) / (height - fadeBottom + 24));
+      alpha *= Math.max(0, 1 - (drop.y - fadeBottom) / (height - fadeBottom + 16));
     }
-    return Math.max(0, alpha * twinkle);
+    return Math.max(0, Math.min(1, alpha * twinkle));
   }
 
   function frame(now) {
@@ -186,7 +189,7 @@
       if (drop.x < -20) drop.x = window.innerWidth + 12;
       if (drop.x > window.innerWidth + 20) drop.x = -12;
       if (drop.y > window.innerHeight + 16) recycleRain(drop);
-      drawStar(drop, rainAlpha(drop, now));
+      drawStar(drop, rainAlpha(drop, now), true);
     }
 
     for (i = particles.length - 1; i >= 0; i -= 1) {
