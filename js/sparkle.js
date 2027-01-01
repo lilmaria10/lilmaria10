@@ -1,15 +1,18 @@
-/* Cursor and touch sparkle trail, plus hover and tap bursts. Remove this file and its script tag to disable. */
+/* Sparkle rain, cursor and touch trails, plus hover and tap bursts. Remove this file and its script tag to disable. */
 (function () {
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (reduceMotion.matches) return;
 
   var colors = ["#b794d0", "#8d6aa8", "#c5bdd0", "#e4d7ee", "#c4a46a", "#d4b56a", "#a8894a", "#9a86b0"];
+  var rainColors = ["#b794d0", "#8d6aa8", "#c5bdd0", "#c4a46a", "#d4b56a", "#a8894a", "#9a86b0"];
   var hoverSelector = "a, button, .cert-hero, .cert-card, .project-card";
   var maxSparkles = 150;
   var trailThrottleMs = 28;
   var lastTrail = 0;
   var particles = [];
+  var rain = [];
   var running = false;
+  var paused = false;
   var lastFrame = 0;
   var currentHover = null;
   var touchStart = null;
@@ -21,6 +24,10 @@
   canvas.setAttribute("aria-hidden", "true");
   document.body.appendChild(canvas);
 
+  function rainTarget() {
+    return window.innerWidth < 700 ? 18 : 32;
+  }
+
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
@@ -28,10 +35,50 @@
     canvas.style.width = window.innerWidth + "px";
     canvas.style.height = window.innerHeight + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    syncRain();
+  }
+
+  function makeRainDrop(spread) {
+    var height = window.innerHeight;
+    return {
+      x: Math.random() * window.innerWidth,
+      y: spread ? Math.random() * height : -12 - Math.random() * 40,
+      vx: (Math.random() - 0.5) * 18,
+      vy: 28 + Math.random() * 26,
+      size: 8 + Math.random() * 16,
+      color: rainColors[Math.floor(Math.random() * rainColors.length)],
+      rot: Math.random() * Math.PI,
+      spin: (Math.random() - 0.5) * 1.6,
+      phase: Math.random() * Math.PI * 2,
+      baseAlpha: 0.68 + Math.random() * 0.16
+    };
+  }
+
+  function syncRain() {
+    var target = rainTarget();
+    while (rain.length < target) rain.push(makeRainDrop(true));
+    if (rain.length > target) rain.length = target;
+  }
+
+  function recycleRain(drop) {
+    var next = makeRainDrop(false);
+    drop.x = next.x;
+    drop.y = next.y;
+    drop.vx = next.vx;
+    drop.vy = next.vy;
+    drop.size = next.size;
+    drop.color = next.color;
+    drop.rot = next.rot;
+    drop.spin = next.spin;
+    drop.phase = next.phase;
+    drop.baseAlpha = next.baseAlpha;
   }
 
   function spawn(x, y, burst) {
-    if (particles.length >= maxSparkles) particles.shift();
+    if (particles.length + rain.length >= maxSparkles) {
+      if (!particles.length) return;
+      particles.shift();
+    }
 
     var angle = Math.random() * Math.PI * 2;
     var speed = burst ? 70 + Math.random() * 110 : 18 + Math.random() * 36;
@@ -94,20 +141,53 @@
     ctx.fillStyle = "#fffaf2";
     ctx.globalAlpha = alpha * 0.9;
     ctx.beginPath();
-    ctx.arc(0, 0, Math.max(1.6, radius * 0.16), 0, Math.PI * 2);
+    ctx.arc(0, 0, Math.max(1.4, radius * 0.16), 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
+  }
+
+  function rainAlpha(drop, now) {
+    var height = window.innerHeight;
+    var fadeTop = Math.min(36, height * 0.06);
+    var fadeBottom = height * 0.78;
+    var alpha = drop.baseAlpha;
+    var twinkle = 0.72 + 0.28 * Math.sin(now / 320 + drop.phase);
+
+    if (drop.y < fadeTop) alpha *= Math.max(0, drop.y / fadeTop);
+    if (drop.y > fadeBottom) {
+      alpha *= Math.max(0, 1 - (drop.y - fadeBottom) / (height - fadeBottom + 24));
+    }
+    return Math.max(0, alpha * twinkle);
   }
 
   function frame(now) {
     var dt = lastFrame ? Math.min(32, now - lastFrame) : 16;
     var i;
     var p;
+    var drop;
     var t;
     var alpha;
+    var seconds = dt / 1000;
+
+    if (paused || document.hidden) {
+      running = false;
+      lastFrame = 0;
+      return;
+    }
 
     lastFrame = now;
     ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    for (i = 0; i < rain.length; i += 1) {
+      drop = rain[i];
+      drop.x += drop.vx * seconds;
+      drop.y += drop.vy * seconds;
+      drop.rot += drop.spin * seconds;
+      if (drop.x < -20) drop.x = window.innerWidth + 12;
+      if (drop.x > window.innerWidth + 20) drop.x = -12;
+      if (drop.y > window.innerHeight + 16) recycleRain(drop);
+      drawStar(drop, rainAlpha(drop, now));
+    }
 
     for (i = particles.length - 1; i >= 0; i -= 1) {
       p = particles[i];
@@ -116,18 +196,18 @@
         particles.splice(i, 1);
         continue;
       }
-      p.x += p.vx * (dt / 1000);
-      p.y += p.vy * (dt / 1000);
+      p.x += p.vx * seconds;
+      p.y += p.vy * seconds;
       p.vx *= 0.985;
       p.vy *= 0.985;
-      p.rot += p.spin * (dt / 1000);
+      p.rot += p.spin * seconds;
 
       t = p.age / p.life;
       alpha = t < 0.1 ? t / 0.1 : 1 - (t - 0.1) / 0.9;
       drawStar(p, Math.max(0, alpha));
     }
 
-    if (particles.length) {
+    if (rain.length || particles.length) {
       window.requestAnimationFrame(frame);
     } else {
       running = false;
@@ -137,7 +217,7 @@
   }
 
   function start() {
-    if (running) return;
+    if (running || paused || document.hidden) return;
     running = true;
     window.requestAnimationFrame(frame);
   }
@@ -149,12 +229,32 @@
 
   function stopSparkles() {
     particles = [];
+    rain = [];
     running = false;
+    paused = true;
     if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
+  }
+
+  function pauseRain() {
+    paused = true;
+    running = false;
+    lastFrame = 0;
+  }
+
+  function resumeRain() {
+    if (reduceMotion.matches) return;
+    paused = false;
+    start();
   }
 
   resize();
   window.addEventListener("resize", resize, { passive: true });
+  start();
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) pauseRain();
+    else resumeRain();
+  });
 
   document.addEventListener(
     "pointermove",
